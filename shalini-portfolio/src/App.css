@@ -1,0 +1,244 @@
+/* ================= Global Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #030b15;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ================= App Wrapper ================= */
+.app-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ================= Neon Stars Parallax ================= */
+.app-wrapper::before,
+.app-wrapper::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: -10;
+}
+
+/* Layer 1 - Small Fast Stars */
+.app-wrapper::before {
+  background-image: radial-gradient(circle, rgba(0,234,255,0.9) 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: starsMove1 48s linear infinite;
+  opacity: 0.45;
+}
+
+/* Layer 2 - Bigger Slower Stars */
+.app-wrapper::after {
+  background-image: radial-gradient(circle, rgba(131,100,247,0.8) 2px, transparent 2px);
+  background-size: 90px 90px;
+  animation: starsMove2 110s linear infinite;
+  opacity: 0.22;
+}
+
+/* Star animations */
+@keyframes starsMove1 {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-150px) rotate(360deg); }
+}
+
+@keyframes starsMove2 {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-80px) rotate(-360deg); }
+}
+
+/* ================= Soft Glass Overlay ================= */
+.app-overlay {
+  backdrop-filter: blur(4px) brightness(1.08);
+  position: fixed;
+  inset: 0;
+  background: rgba(3,10,20,0.32);
+  z-index: -5;
+}
+
+/* ================= Content Wrapper ================= */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= Section + Headings ================= */
+section {
+  padding: 90px 0;
+  position: relative;
+  z-index: 2;
+}
+
+section h2 {
+  font-size: 2.6rem;
+  text-align: center;
+  margin-bottom: 50px;
+  background: linear-gradient(45deg, #00eaff, #8b00ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 35px rgba(0,234,255,0.6);
+  animation: fadeTitle 1.2s ease forwards;
+}
+
+@keyframes fadeTitle {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= Scroll Fade Fix (AOS) ================= */
+[data-aos] { opacity: 0 !important; }
+[data-aos].aos-animate { opacity: 1 !important; }
+
+/* ================= Scrollbar ================= */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb {
+  background: #00eaff;
+  border-radius: 50px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  section { padding: 70px 0; }
+  section h2 { font-size: 2.2rem; }
+}
+
+/* ================= Floating Neon Lines ================= */
+.neon-lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -8;
+}
+
+.neon-lines span {
+  position: absolute;
+  display: block;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00eaff, transparent);
+  opacity: 0.5;
+  animation: moveLines 12s linear infinite;
+}
+
+.neon-lines span:nth-child(1) { top: 20%; left: -10%; animation-delay: 0s; }
+.neon-lines span:nth-child(2) { top: 50%; left: -20%; animation-delay: 3s; }
+.neon-lines span:nth-child(3) { top: 80%; left: -15%; animation-delay: 6s; }
+
+@keyframes moveLines {
+  0% { transform: translateX(0); opacity: 0.4; }
+  100% { transform: translateX(140vw); opacity: 1; }
+}
+
+/* ================= Twinkling Stars ================= */
+.twinkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -9;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.8) 1.5px, transparent 1.5px);
+  background-size: 120px 120px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  opacity: 0.18;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.1; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(1.08); }
+}
+
+/* ================= Floating Sparks ================= */
+.sparks span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #00eaff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkAnim 5s infinite linear;
+}
+
+.sparks span:nth-child(1) { top: 30%; left: 20%; animation-delay: 1s; }
+.sparks span:nth-child(2) { top: 70%; left: 40%; animation-delay: 3s; }
+.sparks span:nth-child(3) { top: 50%; left: 70%; animation-delay: 0.5s; }
+.sparks span:nth-child(4) { top: 10%; left: 80%; animation-delay: 2.5s; }
+
+@keyframes sparkAnim {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  50% { transform: translateY(-40px) scale(1.2); opacity: 0.8; }
+  100% { transform: translateY(0) scale(0.5); opacity: 0; }
+}
+
+/* ================= Shooting Stars ================= */
+.shooting-star {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: #00eaff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00eaff, 0 0 25px #00eaff;
+  top: -10vh;
+  animation: shootStar 6s linear infinite;
+  z-index: -10;
+}
+
+@keyframes shootStar {
+  0% { transform: translateX(0) translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { transform: translateX(-200vw) translateY(200vh) scale(1.4); opacity: 0; }
+}
+
+/* ================= Neon Grid Floor ================= */
+.neon-grid {
+  position: fixed;
+  bottom: 0;
+  width: 200vw;
+  height: 60vh;
+  background: repeating-linear-gradient(to right, #00eaff33 0 2px, transparent 2px 50px),
+              repeating-linear-gradient(to top, #00eaff25 0 2px, transparent 2px 55px);
+  transform: perspective(900px) rotateX(72deg);
+  transform-origin: bottom;
+  animation: gridMove 10s linear infinite;
+  z-index: -12;
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 -200px; }
+}
+
+/* ================= Floating Nebula Clouds ================= */
+.nebula {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  filter: blur(90px);
+  border-radius: 50%;
+  opacity: 0.25;
+  background: radial-gradient(circle, #8b00ff, #00eaff);
+  animation: nebulaFlow 20s infinite alternate ease-in-out;
+  z-index: -15;
+}
+
+.nebula:nth-child(1) { top: 10%; left: 10%; }
+.nebula:nth-child(2) { bottom: 10%; right: 5%; animation-delay: 4s; }
+
+@keyframes nebulaFlow {
+  0% { transform: scale(1) translateY(0); opacity: 0.18; }
+  100% { transform: scale(1.4) translateY(-60px); opacity: 0.33; }
+}

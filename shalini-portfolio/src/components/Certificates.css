@@ -1,0 +1,123 @@
+.timeline {
+  position: relative;
+  margin: 50px auto;
+  padding-left: 30px;
+  border-left: 3px solid #4f46e5;
+  max-width: 700px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: var(--i);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.circle {
+  position: absolute;
+  left: -16px;
+  top: 15px;
+  width: 22px;
+  height: 22px;
+  background: #4f46e5;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #6c63ff;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.9); box-shadow: 0 0 5px #4f46e5; }
+  50% { transform: scale(1.2); box-shadow: 0 0 20px #4f46e5; }
+}
+
+.content-box {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  padding: 20px 18px;
+  border-radius: 12px;
+  border-left: 5px solid #4f46e5;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: 0.4s ease;
+}
+
+.content-box:hover {
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.year {
+  font-size: 14px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+.title {
+  margin: 6px 0;
+  font-size: 20px;
+  font-weight: 600;
+
+  background: linear-gradient(90deg, #4f46e5, #ffffff);
+  background-size: 200%;
+
+  /* Fix: Add both properties */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+  animation: gradientFlow 3s infinite linear;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+
+.institute {
+  font-size: 14px;
+  font-weight: 500;
+  color: #c0c0c0;
+}
+
+.desc {
+  font-size: 13px;
+  color: #b0b0b0;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 8px 14px;
+  display: inline-block;
+  font-size: 13px;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: #6c63ff;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 20px;
+  }
+  .content-box {
+    padding: 15px;
+  }
+}
