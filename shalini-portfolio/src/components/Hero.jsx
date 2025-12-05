@@ -58,7 +58,7 @@ export default function Hero() {
           <div className="hero-contacts">
             <div className="muted">Contacts:</div>
             <a className="pill" href="mailto:sg260341@gmail.com">sg260341@gmail.com</a>
-            <a className="pill" href="tel:+918115585536">+91 8115585536</a>
+            {/* <a className="pill" href="tel:+918115585536">+91 8115585536</a> */}
           </div>
         </div>
 
